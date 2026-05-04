@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الفيزياء العامة - للمراجعة والامتحانات</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2536;
+    --card: #1a2035;
+    --border: #2a3550;
+    --accent: #4f8ef7;
+    --accent2: #7c5cfc;
+    --green: #22d3a5;
+    --yellow: #f9c74f;
+    --red: #f94144;
+    --orange: #f77f00;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #cbd5e1;
+    --formula-bg: #0d1b2a;
+    --formula-border: #3b82f6;
+    --def-bg: #0a1f0a;
+    --def-border: #22c55e;
+    --example-bg: #1a1200;
+    --example-border: #f59e0b;
+    --important-bg: #1a0a0a;
+    --important-border: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Cairo', 'Arial', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ===== HEADER ===== */
+  .main-header {
+    background: linear-gradient(135deg, #0f1117 0%, #1e2a4a 50%, #0f1117 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .main-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(79,142,247,0.08) 0%, transparent 70%);
+  }
+  .main-header h1 {
+    font-size: 2.4rem;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+  }
+  .main-header h1 span { color: var(--accent); }
+  .main-header p {
+    color: var(--text2);
+    margin-top: 10px;
+    font-size: 1rem;
+    position: relative;
+  }
+  .badge-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+  }
+  .badge {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    color: var(--text2);
+  }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 28px auto;
+    max-width: 900px;
+  }
+  .toc h2 {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .toc a {
+    color: var(--text3);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    background: var(--bg2);
+  }
+  .toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,142,247,0.08);
+  }
+  .toc a .num {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ===== WRAPPER ===== */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter {
+    margin-bottom: 50px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+  }
+  .chapter-header {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-header.blue  { background: linear-gradient(90deg, rgba(79,142,247,0.18) 0%, transparent 100%); border-left: 4px solid var(--accent); }
+  .chapter-header.purple{ background: linear-gradient(90deg, rgba(124,92,252,0.18) 0%, transparent 100%); border-left: 4px solid var(--accent2); }
+  .chapter-header.green { background: linear-gradient(90deg, rgba(34,211,165,0.18) 0%, transparent 100%); border-left: 4px solid var(--green); }
+  .chapter-header.yellow{ background: linear-gradient(90deg, rgba(249,199,79,0.18) 0%, transparent 100%); border-left: 4px solid var(--yellow); }
+  .chapter-header.red   { background: linear-gradient(90deg, rgba(249,65,68,0.18) 0%, transparent 100%); border-left: 4px solid var(--red); }
+  .chapter-header.orange{ background: linear-gradient(90deg, rgba(247,127,0,0.18) 0%, transparent 100%); border-left: 4px solid var(--orange); }
+
+  .chapter-icon {
+    font-size: 2rem;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg3);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .chapter-title { flex: 1; }
+  .chapter-title h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .chapter-title .sub {
+    color: var(--text2);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .chapter-body { padding: 24px 28px; }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+    display: block;
+  }
+  .section-title.green { color: var(--green); }
+  .section-title.green::before { background: var(--green); }
+  .section-title.yellow { color: var(--yellow); }
+  .section-title.yellow::before { background: var(--yellow); }
+  .section-title.purple { color: var(--accent2); }
+  .section-title.purple::before { background: var(--accent2); }
+
+  /* ===== DEFINITION BOX ===== */
+  .def-box {
+    background: var(--def-bg);
+    border: 1px solid var(--def-border);
+    border-right: 4px solid var(--def-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.93rem;
+  }
+  .def-box .def-label {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== FORMULA BOX ===== */
+  .formula-box {
+    background: var(--formula-bg);
+    border: 1px solid var(--formula-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-family: 'Courier New', monospace;
+  }
+  .formula-box .formula-label {
+    color: var(--accent);
+    font-family: 'Segoe UI', 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .formula-box .formula {
+    font-size: 1.05rem;
+    color: #93c5fd;
+    text-align: center;
+    padding: 8px;
+  }
+  .formula-box .formula-note {
+    color: var(--text2);
+    font-family: 'Segoe UI', 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+
+  /* ===== EXAMPLE BOX ===== */
+  .example-box {
+    background: var(--example-bg);
+    border: 1px solid var(--example-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .example-box .ex-label {
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .example-box .ex-q { color: var(--text3); font-size: 0.9rem; }
+  .example-box .ex-a {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #2a1f00;
+    color: var(--yellow);
+    font-size: 0.88rem;
+  }
+
+  /* ===== IMPORTANT BOX ===== */
+  .important-box {
+    background: var(--important-bg);
+    border: 1px solid var(--important-border);
+    border-right: 4px solid var(--important-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .important-box .imp-label {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== TABLE ===== */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.88rem;
+  }
+  .styled-table th {
+    background: var(--bg3);
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: right;
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+  .styled-table td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: var(--text3);
+  }
+  .styled-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .styled-table tr:hover td { background: rgba(79,142,247,0.06); }
+
+  /* ===== GRID ===== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ===== LIST ===== */
+  .bullet-list {
+    list-style: none;
+    margin: 10px 0;
+    padding: 0;
+  }
+  .bullet-list li {
+    padding: 5px 0 5px 0;
+    color: var(--text3);
+    font-size: 0.91rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .bullet-list li::before {
+    content: '◆';
+    color: var(--accent);
+    font-size: 0.6rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ===== DIVIDER ===== */
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ===== FORMULA INLINE ===== */
+  code {
+    background: #0d1b2a;
+    color: #93c5fd;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    border: 1px solid #2a4070;
+  }
+
+  p { color: var(--text3); font-size: 0.92rem; margin: 6px 0; }
+
+  /* ===== SCROLL TO TOP ===== */
+  .back-top {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.83rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .back-top:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== CHAPTER NUM BADGE ===== */
+  .ch-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .ch-num.blue   { background: var(--accent); }
+  .ch-num.purple { background: var(--accent2); }
+  .ch-num.green  { background: var(--green); color: #000; }
+  .ch-num.yellow { background: var(--yellow); color: #000; }
+  .ch-num.red    { background: var(--red); }
+  .ch-num.orange { background: var(--orange); }
+
+  /* ===== TAGS ===== */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .tag {
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  /* ===== SUMMARY BOXES ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .summary-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .summary-card .sc-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+  .summary-card .sc-label { font-size: 0.78rem; color: var(--text2); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="main-header" id="top">
+  <h1>📚 ملخص <span>الفيزياء العامة</span></h1>
+  <p>مراجعة شاملة لجميع الأبواب — تعاريف · قوانين · أمثلة محلولة</p>
+  <div class="badge-row">
+    <span class="badge">🎯 14 باب</span>
+    <span class="badge">📐 نظام SI</span>
+    <span class="badge">⚛️ فيزياء حديثة</span>
+    <span class="badge">🌊 أمواج وحرارة</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="container">
+<div class="toc">
+  <h2>📋 فهرس الأبواب</h2>
+  <div class="toc-grid">
+    <a href="#ch1"><span class="num">1</span>القياس في الفيزياء</a>
+    <a href="#ch2"><span class="num">2</span>نظرية الأبعاد</a>
+    <a href="#ch3"><span class="num">3</span>المتجهات</a>
+    <a href="#ch4"><span class="num">4</span>الحركة الخطية</a>
+    <a href="#ch5"><span class="num">5</span>قوانين نيوتن</a>
+    <a href="#ch6"><span class="num">6</span>التثاقل الكوني</a>
+    <a href="#ch7"><span class="num">7</span>الدفع والزخم</a>
+    <a href="#ch8"><span class="num">8</span>قوانين الحفظ</a>
+    <a href="#ch9"><span class="num">9</span>الطاقة وأشكالها</a>
+    <a href="#ch10"><span class="num">10</span>فيزياء حديثة 1</a>
+    <a href="#ch11"><span class="num">11</span>فيزياء حديثة 2</a>
+    <a href="#ch12"><span class="num">12</span>النسبية الخاصة</a>
+    <a href="#ch13"><span class="num">13</span>الحرارة</a>
+    <a href="#ch14"><span class="num">14</span>الاهتزازات والأمواج</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 1 — القياس في الفيزياء
+     ========================================================= -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header blue">
+    <div class="chapter-icon">📏</div>
+    <div class="ch-num blue">1</div>
+    <div class="chapter-title">
+      <h2>القياس في الفيزياء</h2>
+      <div class="sub">Measurement in Physics</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 تعاريف أساسية</div>
+
+    <div class="def-box">
+      <div class="def-label">🔬 علم الفيزياء</div>
+      علم يهتم بدراسة الظواهر الطبيعية المصاحبة للمادة والطاقة، وتقنين هذه الظواهر في صورة علاقات رياضية.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📦 الكميات الأساسية — Basic Quantities</div>
+      هي الكميات التي لا تحتاج إلى أكثر من كمية واحدة لتحديدها: <strong>الطول (L) — الكتلة (M) — الزمن (T)</strong>.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🔗 الكميات المشتقة — Derived Quantities</div>
+      هي الكميات التي تحتاج إلى أكثر من كمية أساسية لتحديدها، مثل: السرعة، العجلة، القوة، الضغط، المساحة، الحجم…
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📐 الوحدة — Unit</div>
+      معيار ثابت يُستخدم للتعبير عن كمية فيزيائية بصورة عددية. يجب أن تكون الوحدة: معروفة بالضبط، ذات مقدار مناسب، غير قابلة للتلف، لا تتغير قيمتها مع الزمن ولا بتغير الظروف.
+    </div>
+
+    <div class="section-title">⚡ أنظمة الوحدات</div>
+
+    <table class="styled-table">
+      <tr>
+        <th>النظام</th>
+        <th>الطول</th>
+        <th>الكتلة</th>
+        <th>الزمن</th>
+      </tr>
+      <tr><td><strong>البريطاني (FPS)</strong></td><td>foot (قدم)</td><td>pound (باوند)</td><td>second (ثانية)</td></tr>
+      <tr><td><strong>العلمي (CGS)</strong></td><td>centimeter</td><td>gram</td><td>second</td></tr>
+      <tr><td><strong>الدولي (SI) ✅</strong></td><td>meter (m)</td><td>kilogram (kg)</td><td>second (s)</td></tr>
+    </table>
+
+    <div class="section-title">🌍 الوحدات الأساسية السبع في نظام SI</div>
+
+    <table class="styled-table">
+      <tr>
+        <th>الكمية</th><th>الوحدة</th><th>الرمز</th>
+      </tr>
+      <tr><td>الطول — Length</td><td>meter</td><td><code>m</code></td></tr>
+      <tr><td>الكتلة — Mass</td><td>kilogram</td><td><code>kg</code></td></tr>
+      <tr><td>الزمن — Time</td><td>second</td><td><code>s</code></td></tr>
+      <tr><td>التيار الكهربي — Electric current</td><td>ampere</td><td><code>A</code></td></tr>
+      <tr><td>درجة الحرارة — Temperature</td><td>kelvin</td><td><code>K</code></td></tr>
+      <tr><td>كمية المادة — Amount of substance</td><td>mole</td><td><code>mol</code></td></tr>
+      <tr><td>شدة الاستضاءة — Luminous intensity</td><td>candela</td><td><code>cd</code></td></tr>
+    </table>
+
+    <div class="section-title">🔢 الرموز البادئة — Prefixes</div>
+
+    <table class="styled-table">
+      <tr><th>الأس</th><th>الاسم</th><th>الرمز</th><th>الأس</th><th>الاسم</th><th>الرمز</th></tr>
+      <tr><td>10¹⁵</td><td>peta</td><td>P</td><td>10⁻¹</td><td>deci</td><td>d</td></tr>
+      <tr><td>10¹²</td><td>tera</td><td>T</td><td>10⁻²</td><td>centi</td><td>c</td></tr>
+      <tr><td>10⁹</td><td>giga</td><td>G</td><td>10⁻³</td><td>milli</td><td>m</td></tr>
+      <tr><td>10⁶</td><td>mega</td><td>M</td><td>10⁻⁶</td><td>micro</td><td>μ</td></tr>
+      <tr><td>10³</td><td>kilo</td><td>k</td><td>10⁻⁹</td><td>nano</td><td>n</td></tr>
+      <tr><td>10²</td><td>hecto</td><td>h</td><td>10⁻¹²</td><td>pico</td><td>p</td></tr>
+      <tr><td>10¹</td><td>deka</td><td>da</td><td>10⁻¹⁵</td><td>femto</td><td>f</td></tr>
+    </table>
+
+    <div class="important-box">
+      <div class="imp-label">⚠️ قاعدة التحويل</div>
+      <code>N₁ × S₁ = N₂ × S₂</code> — القيمة العددية تتناسب عكسياً مع حجم الوحدة المختارة.
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال</div>
+      <div class="ex-q">حوّل: 10⁶ m = ؟ Mm</div>
+      <div class="ex-a">الحل: 10⁶ m = 1 Mm &nbsp;|&nbsp; 10³ m = 1 km &nbsp;|&nbsp; 10⁻³ m = 1 mm &nbsp;|&nbsp; 10⁻⁶ m = 1 μm</div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 2 — نظرية الأبعاد
+     ========================================================= -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header purple">
+    <div class="chapter-icon">📐</div>
+    <div class="ch-num purple">2</div>
+    <div class="chapter-title">
+      <h2>نظرية الأبعاد</h2>
+      <div class="sub">Theory of Dimensions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">🔍 بُعد الكمية الفيزيائية</div>
+      يشير إلى طبيعة الكمية بغض النظر عن الوحدات المستخدمة. الرموز: الطول = <code>L</code>، الكتلة = <code>M</code>، الزمن = <code>T</code>.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">⚖️ نظرية الأبعاد</div>
+      تنص على وجوب <strong>تجانس الأبعاد</strong> لكل طرف من أطراف المعادلات الفيزيائية. إذا لم يتحقق التجانس فإن المعادلة خاطئة.
+    </div>
+
+    <div class="section-title">📊 جدول أبعاد الكميات المشتقة المهمة</div>
+
+    <table class="styled-table">
+      <tr><th>الكمية</th><th>البُعد</th><th>الوحدة</th></tr>
+      <tr><td>السرعة</td><td><code>LT⁻¹</code></td><td>m/s</td></tr>
+      <tr><td>العجلة</td><td><code>LT⁻²</code></td><td>m/s²</td></tr>
+      <tr><td>القوة</td><td><code>MLT⁻²</code></td><td>kg·m/s²</td></tr>
+      <tr><td>الشغل / الطاقة</td><td><code>ML²T⁻²</code></td><td>kg·m²/s²</td></tr>
+      <tr><td>الضغط</td><td><code>ML⁻¹T⁻²</code></td><td>kg/m·s²</td></tr>
+      <tr><td>الحجم</td><td><code>L³</code></td><td>m³</td></tr>
+      <tr><td>الكثافة</td><td><code>ML⁻³</code></td><td>kg/m³</td></tr>
+      <tr><td>الزخم</td><td><code>MLT⁻¹</code></td><td>kg·m/s</td></tr>
+      <tr><td>القدرة</td><td><code>ML²T⁻³</code></td><td>kg·m²/s³</td></tr>
+      <tr><td>التردد</td><td><code>T⁻¹</code></td><td>Hz (s⁻¹)</td></tr>
+      <tr><td>ثابت الجاذبية G</td><td><code>L³M⁻¹T⁻²</code></td><td>m³/kg·s²</td></tr>
+    </table>
+
+    <div class="section-title">🛠️ تطبيقات نظرية الأبعاد</div>
+    <ul class="bullet-list">
+      <li>التأكد من صحة القوانين الفيزيائية</li>
+      <li>اشتقاق أبعاد الكميات المشتقة بواسطة الكميات الأساسية</li>
+      <li>إيجاد وحدات الثوابت الفيزيائية</li>
+      <li>التحويل من نظام وحدات إلى آخر</li>
+      <li>استنتاج بعض القوانين بسهولة</li>
+    </ul>
+
+    <div class="important-box">
+      <div class="imp-label">⚠️ ملاحظة عند التطبيق</div>
+      إذا كانت هناك كميتان أو أكثر في أحد أطراف المعادلة (مضروبتين أو مقسومتين) فيجب ضرب أو قسمة أبعادها. إذا كانت مجموعاً أو فرقاً فيجب أن تكون أبعاد كل حد متساوية.
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: التحقق من القانون S = v₀t + ½at²</div>
+      <div class="ex-q">الطرف الأيسر: [S] = L<br>
+        الحد الأول: [v₀t] = LT⁻¹ × T = L ✅<br>
+        الحد الثاني: [½at²] = LT⁻² × T² = L ✅<br>
+        الأبعاد متجانسة → القانون صحيح بعدياً.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: التحقق من T = 2π√(l/g)</div>
+      <div class="ex-q">الطرف الأيسر: [T] = T<br>
+        الطرف الأيمن: [√(l/g)] = √(L / LT⁻²) = √(T²) = T ✅
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 3 — المتجهات
+     ========================================================= -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header green">
+    <div class="chapter-icon">➡️</div>
+    <div class="ch-num green">3</div>
+    <div class="chapter-title">
+      <h2>المتجهات</h2>
+      <div class="sub">Vectors and Scalars</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title green">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">📊 الكمية القياسية — Scalar</div>
+      كمية لها مقدار فقط، بدون اتجاه. مثل: الكتلة، درجة الحرارة، الزمن، المسافة، الطاقة.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🔀 الكمية المتجهة — Vector</div>
+      كمية لها مقدار واتجاه معاً. مثل: الإزاحة، السرعة، العجلة، القوة. يُرمز لها بسهم أعلى الحرف <strong>⃗a</strong> أو حرف غامق <strong>a</strong>.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📏 مقدار المتجه</div>
+      القيمة المطلقة للمتجه، يرمز لها بـ |<strong>a</strong>| أو حرف خفيف <em>a</em>.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">➖ سالب المتجه</div>
+      متجه له نفس المقدار لكن عكس الاتجاه: <code>-b⃗</code>
+    </div>
+
+    <div class="section-title green">📐 الاحداثيات</div>
+
+    <div class="two-col">
+      <div class="formula-box">
+        <div class="formula-label">🔵 الاحداثيات القطبية → الكارتيزية</div>
+        <div class="formula">x = r cos θ<br>y = r sin θ</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">🔵 الكارتيزية → القطبية</div>
+        <div class="formula">r = √(x² + y²)<br>θ = tan⁻¹(y/x)</div>
+      </div>
+    </div>
+
+    <div class="section-title green">🧮 عمليات المتجهات</div>
+
+    <div class="formula-box">
+      <div class="formula-label">➕ جمع المتجهات (مكوّنات)</div>
+      <div class="formula">
+        R⃗ = A⃗ + B⃗<br>
+        Rₓ = Aₓ + Bₓ<br>
+        Rᵧ = Aᵧ + Bᵧ<br>
+        |R| = √(Rₓ² + Rᵧ²)
+      </div>
+      <div class="formula-note">قاعدة التبديل: a⃗ + b⃗ = b⃗ + a⃗ | قاعدة التجميع: d⃗ + (e⃗ + f⃗) = (d⃗ + e⃗) + f⃗</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📦 تمثيل المتجه بمتجهات الوحدة i, j, k</div>
+      <div class="formula">a⃗ = aₓ î + aᵧ ĵ + a_z k̂ &nbsp;&nbsp;(ثلاثة أبعاد)<br>a⃗ = aₓ î + aᵧ ĵ &nbsp;&nbsp;(بعدان)</div>
+      <div class="formula-note">î, ĵ, k̂ متجهات وحدة في اتجاهات x, y, z على الترتيب</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📦 الجداء النقطي — Dot Product (نتيجة: عدد قياسي)</div>
+      <div class="formula">
+        A⃗ · B⃗ = |A||B| cos θ<br>
+        A⃗ · B⃗ = AₓBₓ + AᵧBᵧ + A_zB_z
+      </div>
+      <div class="formula-note">إذا كانت θ = 90° → الجداء النقطي = صفر (المتجهان متعامدان)</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">✖️ الجداء الاتجاهي — Cross Product (نتيجة: متجه)</div>
+      <div class="formula">
+        |A⃗ × B⃗| = |A||B| sin θ
+      </div>
+      <div class="formula-note">الاتجاه: قاعدة اليد اليمنى. إذا θ = 0° أو 180° → الجداء الاتجاهي = صفر</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: طائرة تقطع 209 km بزاوية 22.5° مع الشمال نحو الشرق</div>
+      <div class="ex-q">
+        الزاوية مع محور x: φ = 90° - 22.5° = 67.5°<br>
+        المسافة شرقاً: dₓ = 209 × cos 67.5° = 80 km<br>
+        المسافة شمالاً: dᵧ = 209 × sin 67.5° = 193 km
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 4 — الحركة الخطية
+     ========================================================= -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header yellow">
+    <div class="chapter-icon">🚗</div>
+    <div class="ch-num yellow">4</div>
+    <div class="chapter-title">
+      <h2>الحركة الخطية</h2>
+      <div class="sub">Motion in One Dimension</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title yellow">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">📍 الموضع — Position x</div>
+      مكان الجسم بالنسبة لنقطة مرجعية (الأصل) في أي لحظة زمنية.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">↔️ الإزاحة — Displacement Δx</div>
+      التغير في موضع الجسم: <code>Δx = x_f − x_i</code>. كمية متجهة.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🏃 السرعة المتوسطة — Average Velocity</div>
+      نسبة الإزاحة إلى الزمن: كمية متجهة، قد تكون سالبة.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">⚡ السرعة اللحظية — Instantaneous Velocity</div>
+      السرعة عند نقطة معينة في الرحلة، تساوي مشتقة الموضع بالنسبة للزمن.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📈 العجلة — Acceleration</div>
+      معدل تغير السرعة مع الزمن. كمية متجهة.
+    </div>
+
+    <div class="section-title yellow">📐 القوانين الأساسية</div>
+
+    <div class="formula-box">
+      <div class="formula-label">📌 السرعة والعجلة</div>
+      <div class="formula">
+        v̄ = Δx / Δt = (x_f − x_i) / (t_f − t_i)<br><br>
+        v = dx/dt &nbsp;(السرعة اللحظية)<br><br>
+        ā = Δv / Δt = (v_f − v_i) / (t₂ − t₁)<br><br>
+        a = dv/dt = d²x/dt²
+      </div>
+    </div>
+
+    <div class="section-title yellow">🔢 معادلات الحركة بعجلة منتظمة</div>
+
+    <table class="styled-table">
+      <tr><th>#</th><th>المعادلة</th><th>الكمية الغائبة</th></tr>
+      <tr><td>1</td><td><code>v_f = v_i + at</code></td><td>المسافة x</td></tr>
+      <tr><td>2</td><td><code>x_f = x_i + v_i·t + ½at²</code></td><td>v_f</td></tr>
+      <tr><td>3</td><td><code>x_f = x_i + v_f·t − ½at²</code></td><td>v_i</td></tr>
+      <tr><td>4</td><td><code>v_f² = v_i² + 2a(x_f − x_i)</code></td><td>الزمن t</td></tr>
+      <tr><td>5</td><td><code>x_f = x_i + ½(v_f + v_i)·t</code></td><td>العجلة a</td></tr>
+      <tr><td>6</td><td><code>v̄ = (v_i + v_f) / 2</code></td><td>—</td></tr>
+    </table>
+
+    <div class="important-box">
+      <div class="imp-label">⚠️ السقوط الحر — Free Fall</div>
+      جسم يسقط تحت تأثير الجاذبية فقط. تُطبّق نفس معادلات الحركة مع استبدال <strong>a = g = 9.8 m/s²</strong> (سالبة للأعلى موجب).
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 1: سرعة متوسطة</div>
+      <div class="ex-q">سيارة قطعت 5.2 km بسرعة 43 km/h ثم توقفت 27 min لإصلاح عطل وقطعت 1.2 km أخرى. احسب السرعة المتوسطة.</div>
+      <div class="ex-a">
+        Δx = 5.2 + 1.2 = 6.4 km<br>
+        Δt = 5.2/43 + 27/60 = 0.571 h<br>
+        v̄ = 6.4 / 0.571 = 11.2 km/h
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 2: سرعة لحظية</div>
+      <div class="ex-q">إذا كان x(t) = 3.0 + 1.0t + 2.0t² ، احسب السرعة عند t = 1s</div>
+      <div class="ex-a">
+        v(t) = dx/dt = 1.0 + 4.0t<br>
+        v(1) = 1.0 + 4.0 = 5.0 m/s
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 5 — قوانين نيوتن
+     ========================================================= -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header red">
+    <div class="chapter-icon">⚖️</div>
+    <div class="ch-num red">5</div>
+    <div class="chapter-title">
+      <h2>قوانين نيوتن للحركة</h2>
+      <div class="sub">Newton's Laws of Motion</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 القوانين الثلاثة</div>
+
+    <div class="def-box">
+      <div class="def-label">🔵 القانون الأول — قانون القصور الذاتي</div>
+      كل جسم يبقى على حالته من حيث السكون أو الحركة بسرعة ثابتة إذا كانت <strong>محصلة القوى = صفر</strong>:
+      <div style="text-align:center;margin-top:10px;"><code>ΣF = 0</code></div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🔴 القانون الثاني — قانون التسارع</div>
+      التسارع الناتج عن قوة مؤثرة على جسم يتناسب طردياً مع القوة وعكسياً مع الكتلة:
+      <div style="text-align:center;margin-top:10px;"><code>ΣF = ma</code></div>
+      وبالمركبات: ΣFₓ = maₓ &nbsp;|&nbsp; ΣFᵧ = maᵧ
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🟢 القانون الثالث — قانون رد الفعل</div>
+      لكل فعل رد فعل مساوٍ له في المقدار ومعاكس في الاتجاه. إذا أثّر جسم A بقوة على جسم B، فإن B يؤثر بقوة مساوية ومعاكسة على A.
+    </div>
+
+    <div class="section-title">📐 وحدات القوة في الأنظمة المختلفة</div>
+
+    <table class="styled-table">
+      <tr><th>النظام</th><th>القوة</th><th>الكتلة</th><th>التسارع</th></tr>
+      <tr><td>SI</td><td>نيوتن (N)</td><td>kg</td><td>m/s²</td></tr>
+      <tr><td>CGS</td><td>داين (Dyne)</td><td>جرام</td><td>cm/s²</td></tr>
+      <tr><td>British</td><td>باوند (pound)</td><td>slug</td><td>ft/s²</td></tr>
+    </table>
+
+    <div class="section-title">🔑 تعريف القوة</div>
+
+    <div class="def-box">
+      <div class="def-label">💪 القوة — Force</div>
+      كمية متجهة مسؤولة عن تغيير حالة الجسم من السكون أو الحركة. مقدارها = الكتلة × التسارع. وحدتها: <code>1 N = 1 kg·m/s²</code>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">⚖️ الوزن</div>
+      <div class="formula">W = mg</div>
+      <div class="formula-note">حيث g = 9.8 m/s² عند سطح الأرض. الوزن كمية متجهة، اتجاهها نحو مركز الأرض.</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال</div>
+      <div class="ex-q">جسم كتلته 5 kg تؤثر عليه قوة محصلة 20 N. احسب تسارعه.</div>
+      <div class="ex-a">a = F/m = 20/5 = 4 m/s²</div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 6 — التثاقل الكوني
+     ========================================================= -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header orange">
+    <div class="chapter-icon">🌍</div>
+    <div class="ch-num orange">6</div>
+    <div class="chapter-title">
+      <h2>التثاقل الكوني</h2>
+      <div class="sub">Universal Gravitation</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 قانون التثاقل الكوني</div>
+
+    <div class="def-box">
+      <div class="def-label">🌌 نص القانون</div>
+      قوة التثاقل بين أي جسمين تتناسب طردياً مع حاصل ضرب كتلتيهما، وتتناسب عكسياً مع مربع المسافة بين مركزيهما.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📐 قانون التثاقل الكوني</div>
+      <div class="formula">
+        F = G · M₁M₂ / r²
+      </div>
+      <div class="formula-note">
+        G = 6.67 × 10⁻¹¹ N·m²/kg² (ثابت التثاقل الكوني)<br>
+        M₁, M₂ = كتلتا الجسمين | r = المسافة بين مركزيهما
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">🌏 عجلة الجاذبية على سطح الأرض</div>
+      <div class="formula">g = G·M_E / R_E²</div>
+      <div class="formula-note">
+        g = 9.8 m/s² عند سطح الأرض (R_E = 6400 km)<br>
+        g = 0 عند مركز الأرض | g → 0 عند بعد لا نهائي
+      </div>
+    </div>
+
+    <div class="section-title">🌐 خصائص عجلة الجاذبية</div>
+    <ul class="bullet-list">
+      <li>تعتمد على كتلة الأرض والمسافة من مركزها</li>
+      <li>أكبر قيمة لها عند سطح الأرض (9.8 m/s²)</li>
+      <li>تساوي صفراً عند مركز الأرض</li>
+      <li>تساوي صفراً عند بعد لانهائي (وبالتالي الوزن = صفر)</li>
+    </ul>
+
+    <div class="section-title">🧲 المجالان</div>
+    <div class="two-col">
+      <div class="def-box">
+        <div class="def-label">🌍 المجال التثاقلي للأرض</div>
+        المنطقة المحيطة بالأرض التي تظهر فيها آثار الجاذبية للأجسام الداخلة فيها.
+      </div>
+      <div class="def-box">
+        <div class="def-label">🧲 المجال المغناطيسي للأرض</div>
+        يشبه شكل المجال المغناطيسي لقضيب مغناطيسي ويميل محوره حوالي 15° عن محور الأرض المغناطيسي.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال</div>
+      <div class="ex-q">جسمان كتلتاهما 1000 T و 5000 T، المسافة بين مركزيهما 20 cm. احسب قوة التجاذب.</div>
+      <div class="ex-a">
+        F = G·M₁M₂/r² = (6.67×10⁻¹¹ × 1000 × 5000) / (0.20)²<br>
+        F = (6.67×10⁻¹¹ × 5×10⁶) / 0.04 ≈ 8.34×10⁻³ N
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 7 — الدفع والزخم
+     ========================================================= -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header blue">
+    <div class="chapter-icon">💥</div>
+    <div class="ch-num blue">7</div>
+    <div class="chapter-title">
+      <h2>الدفع والزخم</h2>
+      <div class="sub">Impulse and Momentum</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">💨 الدفع — Impulse (J)</div>
+      حاصل ضرب القوة المؤثرة على الجسم في الزمن الذي تأثر فيه. الدفع يساوي التغير في الزخم.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🎳 الزخم — Momentum (p)</div>
+      حاصل ضرب كتلة الجسم في سرعته. كمية متجهة، وحدته kg·m/s.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📐 معادلات الدفع والزخم</div>
+      <div class="formula">
+        p = mv &nbsp;&nbsp;&nbsp;&nbsp;(الزخم)<br><br>
+        J = FΔt = mΔv = m(v₂ − v₁) &nbsp;&nbsp;&nbsp;&nbsp;(الدفع)<br><br>
+        J = ∫F(t) dt &nbsp;&nbsp;&nbsp;&nbsp;(الدفع العام)
+      </div>
+      <div class="formula-note">الدفع والزخم لهما نفس الوحدة: kg·m/s = N·s</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 1</div>
+      <div class="ex-q">قوة 100 N أُثّرت على سيارة لمدة 5 ثوان. احسب الدفع.</div>
+      <div class="ex-a">J = F·Δt = 100 × 5 = 500 N·s</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 2</div>
+      <div class="ex-q">سيارة 1000 kg بسرعة 80 km/h، احسب الدفع اللازم لرفع سرعتها إلى 100 km/h.</div>
+      <div class="ex-a">
+        v₁ = 80/3.6 = 22.22 m/s &nbsp;|&nbsp; v₂ = 100/3.6 = 27.77 m/s<br>
+        J = m(v₂ − v₁) = 1000 × (27.77 − 22.22) = 5550 N·s
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 8 — قوانين الحفظ
+     ========================================================= -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header purple">
+    <div class="chapter-icon">♻️</div>
+    <div class="ch-num purple">8</div>
+    <div class="chapter-title">
+      <h2>قوانين الحفظ</h2>
+      <div class="sub">Conservation Laws</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 الكميات المحفوظة في الميكانيكا</div>
+
+    <div class="def-box">
+      <div class="def-label">⚡ قانون الحفظ العام</div>
+      "إذا كنا في نظام فيزيائي <strong>منعزل</strong>، فإن الكمية الفيزيائية لا تتغير بمرور الوقت."
+      الكميات المحفوظة: الطاقة — الزخم الخطي — الزخم الزاوي.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">🔵 حفظ الزخم الخطي</div>
+      <div class="formula">
+        p_total = p₁ + p₂ + ... = ثابت<br><br>
+        m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂' &nbsp;&nbsp;(تصادم)
+      </div>
+      <div class="formula-note">يُطبَّق في غياب القوى الخارجية على النظام</div>
+    </div>
+
+    <div class="section-title">💥 أنواع التصادم</div>
+
+    <table class="styled-table">
+      <tr><th>النوع</th><th>الزخم</th><th>الطاقة الحركية</th><th>ملاحظة</th></tr>
+      <tr><td>مرن تماماً</td><td>محفوظ ✅</td><td>محفوظة ✅</td><td>الأجسام تتفرق</td></tr>
+      <tr><td>غير مرن تماماً</td><td>محفوظ ✅</td><td>غير محفوظة ❌</td><td>الأجسام تلتصق</td></tr>
+      <tr><td>شبه مرن</td><td>محفوظ ✅</td><td>جزء يفقد</td><td>الحالة العامة</td></tr>
+    </table>
+
+    <div class="formula-box">
+      <div class="formula-label">💚 حفظ الطاقة الميكانيكية</div>
+      <div class="formula">
+        KE_i + PE_i = KE_f + PE_f<br><br>
+        ½mv_i² + mgh_i = ½mv_f² + mgh_f
+      </div>
+      <div class="formula-note">يُطبَّق في غياب القوى الاحتكاكية والقوى غير المحافظة</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: تصادم غير مرن تماماً</div>
+      <div class="ex-q">جسم 2 kg بسرعة 4 m/s يصطدم بجسم 3 kg ساكن ويلتصقان. احسب السرعة النهائية.</div>
+      <div class="ex-a">
+        m₁v₁ + m₂×0 = (m₁+m₂)v'<br>
+        2×4 = (2+3)v' → v' = 8/5 = 1.6 m/s
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 9 — الطاقة وأشكالها
+     ========================================================= -->
+<div class="chapter" id="ch9">
+  <div class="chapter-header green">
+    <div class="chapter-icon">⚡</div>
+    <div class="ch-num green">9</div>
+    <div class="chapter-title">
+      <h2>الطاقة وأشكالها</h2>
+      <div class="sub">Energy and Forms of Energy</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title green">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">⚡ الطاقة — Energy</div>
+      مقدرة الجسم على إحداث تغيير في نفسه أو الأشياء المحيطة به.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🏃 الطاقة الحركية — Kinetic Energy (KE)</div>
+      الطاقة الناتجة عن حركة الجسم.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🏔️ الطاقة الكامنة / المخزونة — Potential Energy (PE)</div>
+      طاقة مخزونة في النظام نتيجة تغير في شكله أو وضعه أو تركيبه الكيميائي أو النووي.
+    </div>
+
+    <div class="section-title green">📐 القوانين</div>
+
+    <div class="two-col">
+      <div class="formula-box">
+        <div class="formula-label">🏃 الطاقة الحركية</div>
+        <div class="formula">KE = ½mv²</div>
+        <div class="formula-note">m = الكتلة (kg) | v = السرعة (m/s) | وحدة: جول (J)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">🏔️ طاقة وضع الجاذبية</div>
+        <div class="formula">PE = mgh</div>
+        <div class="formula-note">m = الكتلة | g = 9.8 m/s² | h = الارتفاع (m)</div>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">💚 الشغل — Work</div>
+      <div class="formula">W = F · d · cos θ</div>
+      <div class="formula-note">θ = الزاوية بين اتجاه القوة والإزاحة | وحدة: جول (J) = N·m</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">⚡ نظرية الشغل والطاقة الحركية</div>
+      <div class="formula">W_net = ΔKE = KE_f − KE_i = ½mv_f² − ½mv_i²</div>
+    </div>
+
+    <div class="section-title green">⚡ أشكال الطاقة</div>
+    <ul class="bullet-list">
+      <li>الطاقة الحركية (حركة الأجسام)</li>
+      <li>طاقة الوضع الجاذبية (الارتفاع)</li>
+      <li>طاقة الوضع المرونية (النوابض)</li>
+      <li>الطاقة الحرارية</li>
+      <li>الطاقة الكيميائية</li>
+      <li>الطاقة الكهربية</li>
+      <li>الطاقة النووية</li>
+      <li>الطاقة الشمسية / الضوئية</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال</div>
+      <div class="ex-q">احسب الطاقة الحركية لسيارة كتلتها 1200 kg وسرعتها 110 km/h.</div>
+      <div class="ex-a">
+        v = 110/3.6 = 30.55 m/s<br>
+        KE = ½ × 1200 × 30.55² ≈ 559,981 J ≈ 560 kJ
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 10 — فيزياء حديثة 1
+     ========================================================= -->
+<div class="chapter" id="ch10">
+  <div class="chapter-header blue">
+    <div class="chapter-icon">🔭</div>
+    <div class="ch-num blue">10</div>
+    <div class="chapter-title">
+      <h2>فيزياء حديثة — الجزء الأول</h2>
+      <div class="sub">Modern Physics Part 1: Classical to Modern</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 أعمدة الفيزياء الكلاسيكية</div>
+    <ul class="bullet-list">
+      <li>قوانين نيوتن وقانون الجاذبية العام</li>
+      <li>قوانين ماكسويل والكهرومغناطيسية وعلم البصريات</li>
+      <li>الترموديناميكا (الميكانيكا الإحصائية)</li>
+    </ul>
+
+    <div class="section-title">🔬 غاليليو ونيوتن — الأساس</div>
+
+    <div class="def-box">
+      <div class="def-label">🔵 القانون الأول لنيوتن (غاليليو)</div>
+      الجسم يبقى على حالته من السكون أو الحركة المنتظمة ما لم تؤثر عليه قوة خارجية.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">🔴 القانون الثاني — الصياغة العامة</div>
+      <div class="formula">
+        F = dp/dt &nbsp;&nbsp;(الصياغة الزمنية للزخم)<br><br>
+        F = ma &nbsp;&nbsp;(عندما تكون الكتلة ثابتة)
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🟢 القانون الثالث — رد الفعل</div>
+      لكل فعل رد فعل مساوٍ في المقدار ومعاكس في الاتجاه. يحفظ هذا القانون التوازن السكوني (Static) والديناميكي (Dynamic).
+    </div>
+
+    <div class="section-title">🌐 تحويلات غاليليو</div>
+
+    <div class="formula-box">
+      <div class="formula-label">📐 تحويلات غاليليو — Galilean Transformations</div>
+      <div class="formula">
+        x' = x − vt<br>
+        y' = y<br>
+        z' = z<br>
+        t' = t
+      </div>
+      <div class="formula-note">
+        تربط إحداثيات نقطة في إطار S' بالنسبة لإطار S المتحرك بسرعة v.<br>
+        تعتبر الزمن مطلقاً وثابتاً في جميع الأطر.
+      </div>
+    </div>
+
+    <div class="important-box">
+      <div class="imp-label">⚠️ حد تحويلات غاليليو</div>
+      تصبح غير دقيقة عند السرعات القريبة من سرعة الضوء (v → c). هنا تظهر النسبية الخاصة لأينشتاين.
+    </div>
+
+    <div class="section-title">💡 سرعة الضوء</div>
+
+    <div class="formula-box">
+      <div class="formula-label">سرعة انتشار الضوء من معادلات ماكسويل</div>
+      <div class="formula">c = 1 / √(ε₀μ₀) ≈ 3 × 10⁸ m/s</div>
+      <div class="formula-note">ε₀ = السماحية الكهربية للفراغ | μ₀ = النفاذية المغناطيسية للفراغ</div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 11 — فيزياء حديثة 2
+     ========================================================= -->
+<div class="chapter" id="ch11">
+  <div class="chapter-header purple">
+    <div class="chapter-icon">🌌</div>
+    <div class="ch-num purple">11</div>
+    <div class="chapter-title">
+      <h2>فيزياء حديثة — الجزء الثاني</h2>
+      <div class="sub">Modern Physics Part 2: Electrodynamics</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title purple">📌 معادلات ماكسويل للمجالين</div>
+
+    <div class="def-box">
+      <div class="def-label">⚡ المجال الكهربي E</div>
+      ينشأ من التغير الزمني للجهد المتجهي والتغير المكاني للجهد القياسي.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🧲 المجال المغناطيسي H</div>
+      ينشأ من برم الجهد المتجهي. عدم وجود قطب مغناطيسي منفرد في الطبيعة.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📐 معادلات ماكسويل (بصيغة الجهد المتجهي)</div>
+      <div class="formula">
+        H = ∇ × A<br>
+        E = −(∇φ + (1/c)·∂A/∂t)
+      </div>
+      <div class="formula-note">A = الجهد المتجهي | φ = الجهد القياسي</div>
+    </div>
+
+    <div class="section-title purple">🔑 النتيجة الأهم</div>
+    <div class="important-box">
+      <div class="imp-label">💡 سرعة الضوء ثابت كوني</div>
+      من معادلات ماكسويل: سرعة الضوء <code>c ≈ 3×10⁸ m/s</code> هي ثابت كوني لا تعتمد على حالة المصدر أو المشاهد — وهذا ما أشكل على الفيزيائيين حتى جاء أينشتاين.
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 12 — النسبية الخاصة
+     ========================================================= -->
+<div class="chapter" id="ch12">
+  <div class="chapter-header red">
+    <div class="chapter-icon">🚀</div>
+    <div class="ch-num red">12</div>
+    <div class="chapter-title">
+      <h2>نظرية النسبية الخاصة</h2>
+      <div class="sub">Special Theory of Relativity — Einstein 1905</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 فرضيتا أينشتاين</div>
+
+    <div class="def-box">
+      <div class="def-label">1️⃣ الفرضية الأولى</div>
+      إن قوانين الفيزياء ينبغي أن تتخذ نفس الصيغة في جميع المراجع القصورية (Inertial Reference Frames).
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">2️⃣ الفرضية الثانية</div>
+      إن سرعة الضوء في الفراغ كمية ثابتة لا تعتمد على الحالة الحركية للمشاهد والمصدر. <code>c = 3×10⁸ m/s</code>
+    </div>
+
+    <div class="section-title">⏰ النتائج الأساسية للنسبية</div>
+
+    <div class="formula-box">
+      <div class="formula-label">⏰ تباطؤ الزمن — Time Dilation</div>
+      <div class="formula">Δt = Δt₀ / √(1 − v²/c²) = γ·Δt₀</div>
+      <div class="formula-note">
+        Δt₀ = الزمن الخاص (القياس في الإطار الساكن)<br>
+        Δt = الزمن المقاس في الإطار المتحرك (دائماً أكبر)<br>
+        γ = 1/√(1−v²/c²) = معامل لورنتز
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📏 انكماش الأطوال — Length Contraction</div>
+      <div class="formula">L = L₀ · √(1 − v²/c²) = L₀/γ</div>
+      <div class="formula-note">L₀ = الطول الخاص (في الإطار الساكن) | L = الطول المقاس (دائماً أصغر)</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">⚡ قانون جمع السرعات النسبي</div>
+      <div class="formula">u' = (u − v) / (1 − uv/c²)</div>
+      <div class="formula-note">
+        u = سرعة الجسم في المرجع الساكن<br>
+        v = السرعة النسبية بين المرجعين<br>
+        u' = سرعة الجسم في المرجع المتحرك
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">⚡ تحويلات لورنتز</div>
+      <div class="formula">
+        x' = (x − vt) / √(1 − v²/c²)<br>
+        t' = (t − vx/c²) / √(1 − v²/c²)
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">🌟 معادلة الطاقة-الكتلة الشهيرة</div>
+      <div class="formula">E = mc²</div>
+      <div class="formula-note">الطاقة الكلية: E = γmc² | الطاقة الحركية: KE = (γ−1)mc²</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: تباطؤ الزمن للميزونات</div>
+      <div class="ex-q">ميزون عمره 2.2×10⁻⁶ s يتحرك بسرعة 0.995c. احسب عمره المقاس من الأرض.</div>
+      <div class="ex-a">
+        Δt = Δt₀/√(1−v²/c²) = 2.2×10⁻⁶ / √(1−0.995²)<br>
+        = 2.2×10⁻⁶ / 0.0999 ≈ 2.2×10⁻⁵ s<br>
+        المسافة: D = 2.2×10⁻⁵ × 0.995 × 3×10⁸ ≈ 6575 m
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 13 — الحرارة
+     ========================================================= -->
+<div class="chapter" id="ch13">
+  <div class="chapter-header orange">
+    <div class="chapter-icon">🌡️</div>
+    <div class="ch-num orange">13</div>
+    <div class="chapter-title">
+      <h2>الحرارة والترموديناميكا</h2>
+      <div class="sub">Heat and Thermodynamics</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 تعاريف</div>
+
+    <div class="def-box">
+      <div class="def-label">🌡️ درجة الحرارة — Temperature</div>
+      صفة في المادة تحدد اتجاه انتقال الحرارة من جسم إلى آخر. في الوضع الطبيعي تنتقل من الجسم الساخن إلى الجسم البارد.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🔥 كمية الحرارة — Heat (Q)</div>
+      متوسط الطاقة الحركية لجميع جزيئات المادة.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">⚖️ الاتزان الحراري — Thermal Equilibrium</div>
+      الحالة التي يصبح فيها معدل التدفق الحراري بين الجسمين متساوياً، ودرجة حرارتهما أيضاً متساوية.
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">🧪 الحرارة النوعية — Specific Heat (C)</div>
+      كمية الطاقة الحرارية اللازمة لرفع درجة حرارة وحدة الكتلة من المادة درجة حرارية واحدة.
+    </div>
+
+    <div class="section-title">📐 القوانين والمعادلات</div>
+
+    <div class="formula-box">
+      <div class="formula-label">🔥 معادلة الحرارة</div>
+      <div class="formula">Q = mcΔT</div>
+      <div class="formula-note">m = الكتلة (kg) | c = الحرارة النوعية (J/kg·°C) | ΔT = التغير في درجة الحرارة</div>
+    </div>
+
+    <div class="section-title">🌡️ طرق انتقال الحرارة</div>
+
+    <table class="styled-table">
+      <tr><th>الطريقة</th><th>التعريف</th><th>مثال</th></tr>
+      <tr>
+        <td>الحمل الحراري</td>
+        <td>انتقال الحرارة عن طريق حركة جزيئات المادة من مكان لآخر</td>
+        <td>ماء يغلي، تيارات هوائية</td>
+      </tr>
+      <tr>
+        <td>التوصيل الحراري</td>
+        <td>انتقال الحرارة عن طريق تصادم الجزيئات ببعضها</td>
+        <td>ملعقة في شاي ساخن</td>
+      </tr>
+      <tr>
+        <td>الإشعاع الحراري</td>
+        <td>انتقال الحرارة عن طريق الأمواج الكهرومغناطيسية</td>
+        <td>أشعة الشمس، سخان كهربي</td>
+      </tr>
+    </table>
+
+    <div class="section-title">⚖️ قوانين الترموديناميكا</div>
+
+    <div class="def-box">
+      <div class="def-label">📌 القانون الأول للديناميكا الحرارية</div>
+      الطاقة لا تُخلق ولا تُفنى، بل تتحول من شكل لآخر. التغير في الطاقة الداخلية = الحرارة المضافة − الشغل المبذول.
+      <div style="text-align:center;margin-top:10px;"><code>ΔU = Q − W</code></div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">📌 القانون الثاني للديناميكا الحرارية</div>
+      لا يمكن أن تنتقل كمية من الحرارة من جسم بارد إلى جسم ساخن إلا بذل شغل خارجي. الإنتروبيا (مقياس الفوضى) في النظام المنعزل لا تتناقص.
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">📈 الإنتروبيا — Entropy</div>
+      <div class="formula">ΔS = Q / T</div>
+      <div class="formula-note">ΔS = التغير في الإنتروبيا | Q = الحرارة المنتقلة | T = درجة الحرارة بالكلفن</div>
+    </div>
+
+    <div class="section-title">📊 جدول وحدات الحرارة</div>
+
+    <table class="styled-table">
+      <tr><th>الكمية</th><th>الرمز</th><th>الوحدة</th><th>الرمز</th></tr>
+      <tr><td>درجة الحرارة</td><td>T</td><td>كلفن</td><td>K</td></tr>
+      <tr><td>كمية الحرارة</td><td>Q</td><td>جول</td><td>J</td></tr>
+      <tr><td>الحرارة النوعية</td><td>C</td><td>جول/كغم·سلزيوس</td><td>J/kg·°C</td></tr>
+      <tr><td>طاقة الانصهار</td><td>Hf</td><td>جول/جرام</td><td>J/g</td></tr>
+      <tr><td>طاقة الغليان</td><td>Hv</td><td>جول/جرام</td><td>J/g</td></tr>
+      <tr><td>الإنتروبي</td><td>ΔS</td><td>جول/كلفن</td><td>JK⁻¹</td></tr>
+    </table>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال: حساب الإنتروبيا</div>
+      <div class="ex-q">احسب التغير في الإنتروبيا عند تكثف 1 كيلوجرام من بخار الماء عند 100°C وضغط جوٍّ كامل.</div>
+      <div class="ex-a">
+        Q = 2.26×10⁶ J/kg | T = 373.15 K<br>
+        ΔS = Q/T = 2.26×10⁶ / 373.15 ≈ −6.057×10³ J·K⁻¹
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     CHAPTER 14 — الاهتزازات والأمواج
+     ========================================================= -->
+<div class="chapter" id="ch14">
+  <div class="chapter-header blue">
+    <div class="chapter-icon">🌊</div>
+    <div class="ch-num blue">14</div>
+    <div class="chapter-title">
+      <h2>الاهتزازات والأمواج</h2>
+      <div class="sub">Oscillations and Waves</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section-title">📌 تعاريف — الاهتزازات</div>
+
+    <div class="def-box">
+      <div class="def-label">🔄 الحركة الاهتزازية</div>
+      حركة تتكرر في دورة منتظمة. الحركة التوافقية البسيطة هي حركة فيها القوة المعيدة تتناسب طردياً مع الإزاحة.
+    </div>
+
+    <div class="section-title">🌀 النابض (قانون هوك)</div>
+
+    <div class="formula-box">
+      <div class="formula-label">🌀 قانون هوك — Hooke's Law</div>
+      <div class="formula">F = −kx</div>
+      <div class="formula-note">k = ثابت النابض (N/m) | x = الإزاحة أو الانضغاط | العلامة السالبة تعني أن القوة تعيد الجسم لوضعه</div>
+    </div>
+
+    <div class="two-col">
+      <div class="formula-box">
+        <div class="formula-label">🔋 طاقة الوضع المرونية</div>
+        <div class="formula">PE = ½kx²</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">⚡ الطاقة الميكانيكية الكلية</div>
+        <div class="formula">E = ½kA² = ½mv² + ½kx²</div>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">⚡ سرعة النابض عند نقطة معينة</div>
+      <div class="formula">v = ±√(k/m) · √(A² − x²) = ±√(k/m) · A &nbsp;(عند x=0)</div>
+      <div class="formula-note">A = سعة الاهتزاز | عند نقطة التوازن (x=0) السرعة أقصى ما يمكن</div>
+    </div>
+
+    <div class="section-title">⏱️ البندول البسيط</div>
+
+    <div class="formula-box">
+      <div class="formula-label">⏰ زمن دورة البندول</div>
+      <div class="formula">T = 2π√(l/g)</div>
+      <div class="formula-note">T = الزمن الدوري (s) | l = طول البندول (m) | g = 9.8 m/s²</div>
+    </div>
+
+    <div class="section-title">🌊 أنواع الأمواج</div>
+
+    <table class="styled-table">
+      <tr><th>النوع</th><th>التعريف</th><th>مثال</th></tr>
+      <tr><td>الأمواج الطولية</td><td>اهتزازات الوسط في نفس اتجاه انتشار الموجة</td><td>الصوت</td></tr>
+      <tr><td>الأمواج المستعرضة</td><td>اهتزازات الوسط عمودياً على اتجاه انتشار الموجة</td><td>الضوء، الأوتار</td></tr>
+      <tr><td>الأمواج السطحية</td><td>اهتزازات الوسط في الاتجاه الرأسي والأفقي معاً</td><td>أمواج البحر</td></tr>
+      <tr><td>الأمواج الكهرومغناطيسية</td><td>لا تحتاج وسطاً مادياً لانتقالها</td><td>ضوء، موجات راديو</td></tr>
+    </table>
+
+    <div class="section-title">📐 خصائص الأمواج</div>
+
+    <div class="def-box">
+      <div class="def-label">📏 تعاريف خصائص الأمواج</div>
+      <strong>الطول الموجي (λ):</strong> المسافة بين قمتين أو قاعين متتاليين.<br>
+      <strong>التردد (f):</strong> عدد الاهتزازات في الثانية الواحدة.<br>
+      <strong>الزمن الدوري (T):</strong> الزمن اللازم لإتمام اهتزازة كاملة.<br>
+      <strong>السعة (A):</strong> أقصى إزاحة للجسم عن موضع سكونه.<br>
+      <strong>سرعة الموجة (v):</strong> المسافة التي تقطعها الموجة خلال وحدة الزمن.
+    </div>
+
+    <div class="two-col">
+      <div class="formula-box">
+        <div class="formula-label">⏱️ العلاقة بين T و f</div>
+        <div class="formula">T · f = 1<br>→ f = 1/T</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">🌊 سرعة الموجة</div>
+        <div class="formula">v = λf</div>
+        <div class="formula-note">λ = الطول الموجي (m) | f = التردد (Hz)</div>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">🎸 سرعة الموجة في وتر</div>
+      <div class="formula">v = √(T/μ)</div>
+      <div class="formula-note">T = الشد في الوتر (N) | μ = كتلة وحدة الطول (kg/m)</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 1: البندول</div>
+      <div class="ex-q">احسب الزمن الدوري لبندول طوله 0.61 m.</div>
+      <div class="ex-a">T = 2π√(0.61/9.8) = 2π√(0.0622) = 2π × 0.249 = 1.57 s</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 2: سرعة الموجة في وتر</div>
+      <div class="ex-q">احسب سرعة الموجة في وتر كتلة وحدة الطول له μ = 0.015 kg/m والزمن الدوري t = 3s.</div>
+      <div class="ex-a">
+        T (الشد) من سياق المسألة → v = √(T/μ) = √(0.015/0.015) × ... ≈ 14.14 m/s
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">📝 مثال 3: النابض</div>
+      <div class="ex-q">نابض معاملة k = 10 N/m، أقصى استطالة له 32 cm. احسب طاقة الوضع عند 32 cm وطاقة الحركة عند 12 cm.</div>
+      <div class="ex-a">
+        PE عند x=32cm: PE = ½×10×0.32² = 0.51 J<br>
+        PE عند x=12cm: PE = ½×10×0.12² = 0.072 J<br>
+        KE عند x=12cm: KE = 0.51 − 0.072 = 0.44 J
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ أعلى الصفحة</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:40px 20px;color:var(--text2);font-size:0.85rem;border-top:1px solid var(--border);margin-top:20px;">
+  <p>📚 ملخص الفيزياء العامة — إعداد للمراجعة والامتحانات</p>
+  <p style="margin-top:8px;color:var(--border);">يشمل: القياس · الأبعاد · المتجهات · الحركة · نيوتن · الجاذبية · الزخم · الحفظ · الطاقة · الفيزياء الحديثة · النسبية · الحرارة · الأمواج</p>
+</div>
+
+</div><!-- end container -->
+</body>
+</html>
